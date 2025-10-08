@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Reports</title>
+</head>
+<body>
+<h2>Weekly Reports</h2>
+<p>Hi,</p>
+<p>Attached are the weekly reports for the period:</p>
+<p><strong th:text="${startDate}"></strong> to <strong th:text="${endDate}"></strong></p>
+
+<p>Report Files:</p>
+<ul>
+    <li th:each="file : ${fileNames}" th:text="${file}">file.csv</li>
+</ul>
+
+<p>Regards,<br>Your App Team</p>
+</body>
+</html>

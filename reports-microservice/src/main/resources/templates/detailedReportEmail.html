@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Reports</title>
+</head>
+<body>
+<h2>Weekly Reports</h2>
+<p>Hi,</p>
+<p>Below are the detailed weekly reports for the period:</p>
+<p><strong th:text="${startDate}"></strong> to <strong th:text="${endDate}"></strong></p>
+
+<h3>Waiter Report:</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th th:each="header : ${waiterReport[0]}" th:text="${header}"></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row : ${waiterReport.subList(1, waiterReport.size())}">
+        <td th:each="cell : ${row}" th:text="${cell}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Location Report:</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th th:each="header : ${locationReport[0]}" th:text="${header}"></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row : ${locationReport.subList(1, locationReport.size())}">
+        <td th:each="cell : ${row}" th:text="${cell}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p>Regards,</p>
+<p>Your App Team</p>
+</body>
+</html>
